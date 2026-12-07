@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const APP_VERSION = "1.1.0";
+  const APP_VERSION = "1.2.0";
 
   // Tabulka výher (Kč) – otázka 1 až 15
   const PRIZES = [1000, 2000, 3000, 5000, 10000, 20000, 40000, 80000, 160000, 320000, 640000, 1250000, 2500000, 5000000, 10000000];
@@ -42,7 +42,7 @@
   const ALL = [];
   Object.entries(CATEGORIES).forEach(([key, cat]) => {
     cat.q.forEach((q, i) => {
-      ALL.push({ id: key + "-" + i, cat: key, d: q[0], text: q[1], correct: q[2], wrong: q.slice(3, 6) });
+      ALL.push({ id: key + "-" + i, cat: key, d: q[0], text: q[1], correct: q[2], wrong: q.slice(3, 6), expl: q[6] || "", notes: q.slice(7, 10) });
     });
   });
 
@@ -219,9 +219,10 @@
     const lvl = state.level;
     state.q = pickQuestion(lvl);
     state.answers = shuffle([
-      { text: state.q.correct, correct: true },
-      ...state.q.wrong.map((t) => ({ text: t, correct: false })),
+      { text: state.q.correct, correct: true, note: state.q.expl },
+      ...state.q.wrong.map((t, i) => ({ text: t, correct: false, note: state.q.notes[i] || "" })),
     ]);
+    state.chosen = -1;
     state.removed = new Set();
 
     $("#q-text").textContent = state.q.text;
@@ -294,6 +295,7 @@
     sfx.lock();
     const btns = document.querySelectorAll(".answer");
     btns[i].classList.add("selected");
+    state.chosen = i;
     const ok = state.answers[i].correct;
     const correctIdx = state.answers.findIndex((a) => a.correct);
 
@@ -366,8 +368,28 @@
     $("#end-reason").textContent = text;
     $("#end-amount").textContent = fmt(amount);
     $("#end-correct").textContent = `Počet správných odpovědí: ${lvl} z 15`;
+    renderExplanation(reason);
     if (amount > load(LS.best, 0)) save(LS.best, amount);
     show("screen-end");
+  }
+
+  // ---------- vysvětlení (naučná část) ----------
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function renderExplanation(reason) {
+    const box = $("#explain");
+    if (reason === "win" || !state.q || !state.q.expl) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    const items = state.answers.map((a, i) => {
+      const cls = a.correct ? "ok" : i === state.chosen ? "bad" : "";
+      const tag = a.correct ? "✅ správně" : i === state.chosen ? "❌ tvoje odpověď" : "";
+      return `<li class="${cls}"><span class="ex-key">${LETTERS[i]}</span><div><b>${esc(a.text)}</b>${tag ? ` <span class="ex-tag">${tag}</span>` : ""}<br><span class="ex-note">${esc(a.note)}</span></div></li>`;
+    });
+    box.innerHTML = `<h3>📖 Proč je to tak?</h3><p class="ex-q">${esc(state.q.text)}</p><ul>${items.join("")}</ul>`;
+    box.hidden = false;
   }
 
   // ---------- nápovědy ----------

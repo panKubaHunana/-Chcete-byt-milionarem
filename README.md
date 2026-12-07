@@ -44,6 +44,9 @@ Vědomostní soutěž jako PWA (instalovatelná webová aplikace, funguje i offl
 | Lidské tělo a zdraví (anatomie, smysly, orgány, fungování organismu) | 50 |
 
 Kategorie položené otázky se během hry nezobrazuje.
+
+Po špatné odpovědi (i po vypršení času nebo odchodu) se zobrazí vysvětlení, proč je správná odpověď správná,
+a krátký popis, co znamenají ostatní nabízené odpovědi.
 Obtížnost: otázky 1–3 → stupeň 1, 4–6 → 2, 7–9 → 3, 10–12 → 4, 13–15 → 5.
 Aplikace si pamatuje již položené otázky a dává přednost novým.
 

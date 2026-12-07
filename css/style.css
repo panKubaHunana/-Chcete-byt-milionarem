@@ -20,7 +20,9 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  background: radial-gradient(ellipse at top, var(--bg1), var(--bg2) 70%) fixed;
+  background-color: var(--bg2);
+  background-image: radial-gradient(ellipse at top, var(--bg1), var(--bg2) 70%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -224,6 +226,22 @@ h2 { margin: 6px 0; font-size: 1.7rem; color: var(--gold); }
 .ladder li.top { color: var(--gold); font-weight: 800; }
 .ladder li .t { font-size: .7rem; opacity: .8; margin-left: 6px; }
 .ladder-static { padding-bottom: 12px; }
+
+/* vysvětlení po konci hry */
+.explain {
+  text-align: left;
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+  padding: 12px 14px; margin: 6px 0 16px;
+}
+.explain h3 { margin: 0 0 6px; color: var(--gold); font-size: 1.05rem; }
+.explain .ex-q { margin: 0 0 10px; font-weight: 600; }
+.explain ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.explain li { display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid transparent; line-height: 1.4; }
+.explain li.ok { border-color: rgba(47,179,109,.7); background: rgba(47,179,109,.12); }
+.explain li.bad { border-color: rgba(224,72,72,.7); background: rgba(224,72,72,.12); }
+.explain .ex-key { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(242,181,68,.18); color: var(--gold); font-weight: 800; font-size: .85rem; }
+.explain .ex-tag { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.explain .ex-note { color: var(--muted); font-size: .92rem; }
 
 /* konec */
 .end-icon { font-size: 4rem; }

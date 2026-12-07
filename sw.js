@@ -1,6 +1,6 @@
 /* Service worker = skript, který drží offline kopii aplikace.
    PŘI KAŽDÉ ZMĚNĚ SOUBORŮ ZVYŠ ČÍSLO VERZE, jinak telefon ukáže starou verzi. */
-const CACHE_NAME = "cesta-k-milionum-v2";
+const CACHE_NAME = "cesta-k-milionum-v3";
 const FILES = [
   "./",
   "./index.html",
