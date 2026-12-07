@@ -154,11 +154,10 @@ h2 { margin: 6px 0; font-size: 1.7rem; color: var(--gold); }
   background: linear-gradient(180deg, rgba(242,181,68,.10), rgba(255,255,255,.04));
   border: 1px solid rgba(242,181,68,.45);
   border-radius: var(--radius);
-  padding: 16px 18px 20px;
+  padding: 20px 18px;
   margin-bottom: 12px;
   text-align: center;
 }
-.q-cat { color: var(--muted); font-size: .82rem; margin-bottom: 8px; }
 .q-text { font-size: 1.25rem; line-height: 1.4; font-weight: 600; }
 
 .help-panel {

@@ -29,8 +29,21 @@ Vědomostní soutěž jako PWA (instalovatelná webová aplikace, funguje i offl
 - Vypršení času: podle nastavení buď garantovaná částka (výchozí), nebo dosud vyhraná částka.
 
 ## Otázky
-350 otázek v 7 kategoriích (Česká historie, Astronomie, Přírodní vědy, Zeměpis, Fyzika, Technologie, Věda),
-v každé 50 otázek rozdělených do 5 stupňů obtížnosti (10 v každém).
+500 otázek v 9 kategoriích, každá rozdělená do 5 stupňů obtížnosti:
+
+| Kategorie | Otázek |
+|---|---|
+| Česká historie | 50 |
+| Astronomie | 50 |
+| Přírodní vědy | 50 |
+| Geografie a cestování (hlavní města, řeky, pohoří, vlajky, památky, přírodní rekordy) | 100 |
+| Fyzika | 50 |
+| Technologie | 50 |
+| Věda | 50 |
+| Společnost, životní styl a zajímavosti (gastronomie, tradice, náboženství, móda, kuriozity) | 50 |
+| Lidské tělo a zdraví (anatomie, smysly, orgány, fungování organismu) | 50 |
+
+Kategorie položené otázky se během hry nezobrazuje.
 Obtížnost: otázky 1–3 → stupeň 1, 4–6 → 2, 7–9 → 3, 10–12 → 4, 13–15 → 5.
 Aplikace si pamatuje již položené otázky a dává přednost novým.
 

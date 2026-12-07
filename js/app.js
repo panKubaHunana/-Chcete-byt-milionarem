@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.1.0";
 
   // Tabulka výher (Kč) – otázka 1 až 15
   const PRIZES = [1000, 2000, 3000, 5000, 10000, 20000, 40000, 80000, 160000, 320000, 640000, 1250000, 2500000, 5000000, 10000000];
@@ -15,7 +15,7 @@
 
   const LS = {
     seen: "ckm-seen",
-    cats: "ckm-cats",
+    catsOff: "ckm-cats-off", // vypnuté kategorie (nové kategorie jsou tak automaticky zapnuté)
     timeout: "ckm-timeout",
     sound: "ckm-sound",
     best: "ckm-best",
@@ -88,9 +88,9 @@
 
   // ---------- nastavení ----------
   function selectedCats() {
-    const saved = load(LS.cats, null);
+    const off = load(LS.catsOff, []);
     const keys = Object.keys(CATEGORIES);
-    const sel = Array.isArray(saved) ? saved.filter((k) => keys.includes(k)) : keys;
+    const sel = keys.filter((k) => !(Array.isArray(off) && off.includes(k)));
     return sel.length ? sel : keys;
   }
 
@@ -111,7 +111,7 @@
         list.querySelector("input").checked = true;
         chosen = [list.querySelector("input").value];
       }
-      save(LS.cats, chosen);
+      save(LS.catsOff, Object.keys(CATEGORIES).filter((k) => !chosen.includes(k)));
       updateCatCount();
     });
     updateCatCount();
@@ -224,8 +224,6 @@
     ]);
     state.removed = new Set();
 
-    const cat = CATEGORIES[state.q.cat];
-    $("#q-cat").textContent = `${cat.icon} ${cat.name}`;
     $("#q-text").textContent = state.q.text;
     $("#q-num").textContent = lvl + 1;
     $("#q-prize").textContent = fmt(PRIZES[lvl]);
