@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cesta k milionům – vědomostní soutěž</title>
+  <meta name="description" content="Vědomostní soutěž o 10 000 000 Kč – 15 otázek, 3 nápovědy, časový limit.">
+  <meta name="theme-color" content="#0b2a2a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cesta k milionům">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ÚVODNÍ OBRAZOVKA -->
+    <section id="screen-start" class="screen active">
+      <div class="start-card">
+        <img class="logo" src="icons/icon.svg" alt="">
+        <h1>Cesta k milionům</h1>
+        <p class="subtitle">15 otázek · 3 nápovědy · výhra až <strong>10 000 000 Kč</strong></p>
+
+        <button id="btn-start" class="btn btn-primary btn-big">▶ Začít hru</button>
+
+        <div class="best" id="best-score"></div>
+
+        <details class="panel">
+          <summary>⚙️ Nastavení</summary>
+          <div class="settings">
+            <h3>Kategorie otázek</h3>
+            <div id="cat-list" class="cat-list"></div>
+            <p class="hint" id="cat-count"></p>
+
+            <h3>Když vyprší čas</h3>
+            <label class="radio"><input type="radio" name="timeout" value="safe" checked> hráč odchází s <b>garantovanou</b> částkou (jako při špatné odpovědi)</label>
+            <label class="radio"><input type="radio" name="timeout" value="keep"> hráč odchází s <b>dosud vyhranou</b> částkou</label>
+
+            <h3>Zvuk</h3>
+            <label class="radio"><input type="checkbox" id="opt-sound" checked> zvukové efekty</label>
+
+            <button id="btn-reset-seen" class="btn btn-small">Zapomenout již položené otázky</button>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>📜 Pravidla</summary>
+          <div class="rules">
+            <ol>
+              <li>Hráč odpovídá na <b>15 otázek</b> s výběrem ze 4 možností (A–D). Obtížnost se postupně zvyšuje.</li>
+              <li>Kliknutím na odpověď je odpověď <b>okamžitě závazná</b> – aplikace se neptá „je to vaše konečná odpověď?“.</li>
+              <li>Po správné odpovědi hra <b>automaticky pokračuje</b> další otázkou.</li>
+              <li><b>Garantované částky:</b> 10 000 Kč (5. otázka) a 320 000 Kč (10. otázka). Při špatné odpovědi hráč odchází s poslední dosaženou garantovanou částkou.</li>
+              <li>Kdykoli před zvolením odpovědi může hráč tlačítkem <b>„Odejít s výhrou“</b> ukončit hru a odejít s částkou za poslední správnou odpověď (bez dalšího potvrzování).</li>
+              <li>Časový limit: otázky 1–5 <b>30 s</b>, 6–10 <b>45 s</b>, 11–15 <b>60 s</b>. Čas během nápovědy běží dál.</li>
+              <li>Nápovědy (každá jen jednou za hru): <b>50:50</b> (odebere dvě špatné odpovědi), <b>Telefon příteli</b>, <b>Rada publika</b>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>💰 Tabulka výher</summary>
+          <ol class="ladder ladder-static" id="ladder-static" reversed></ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- HERNÍ OBRAZOVKA -->
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <div class="lifelines">
+          <button class="lifeline" id="ll-fifty" title="50:50 – odebere dvě špatné odpovědi">50:50</button>
+          <button class="lifeline" id="ll-phone" title="Telefon příteli">📞</button>
+          <button class="lifeline" id="ll-audience" title="Rada publika">👥</button>
+        </div>
+        <div class="timer" id="timer">
+          <svg viewBox="0 0 44 44"><circle class="t-bg" cx="22" cy="22" r="19"/><circle class="t-fg" id="timer-ring" cx="22" cy="22" r="19"/></svg>
+          <span id="timer-text">30</span>
+        </div>
+        <div class="top-right">
+          <button class="icon-btn" id="btn-sound" title="Zvuk">🔊</button>
+          <button class="icon-btn" id="btn-ladder" title="Tabulka výher">💰</button>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <main class="play">
+          <div class="status">
+            <div><span class="label">Otázka</span> <b id="q-num">1</b>/15</div>
+            <div><span class="label">Hraje se o</span> <b id="q-prize">1 000 Kč</b></div>
+            <div><span class="label">Jistota</span> <b id="q-safe">0 Kč</b></div>
+          </div>
+
+          <div class="question-box">
+            <div class="q-cat" id="q-cat"></div>
+            <div class="q-text" id="q-text"></div>
+          </div>
+
+          <div class="help-panel" id="help-panel" hidden></div>
+
+          <div class="answers" id="answers">
+            <button class="answer" data-i="0"><span class="key">A</span><span class="txt"></span></button>
+            <button class="answer" data-i="1"><span class="key">B</span><span class="txt"></span></button>
+            <button class="answer" data-i="2"><span class="key">C</span><span class="txt"></span></button>
+            <button class="answer" data-i="3"><span class="key">D</span><span class="txt"></span></button>
+          </div>
+
+          <button id="btn-walk" class="btn btn-walk">🚪 Odejít s výhrou <span id="walk-amount">0 Kč</span></button>
+        </main>
+
+        <aside class="side" id="side">
+          <ol class="ladder" id="ladder" reversed></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KONEC HRY -->
+    <section id="screen-end" class="screen">
+      <div class="start-card end-card">
+        <div class="end-icon" id="end-icon">🏆</div>
+        <h2 id="end-title">Konec hry</h2>
+        <p id="end-reason" class="end-reason"></p>
+        <div class="end-win">Výhra<br><strong id="end-amount">0 Kč</strong></div>
+        <p id="end-correct" class="hint"></p>
+        <button id="btn-again" class="btn btn-primary btn-big">↻ Hrát znovu</button>
+        <button id="btn-menu" class="btn">Hlavní nabídka</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="version" id="version"></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
